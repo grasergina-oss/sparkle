@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Free Masterclass · Get Your Sparkle Back | Transformation with Gina</title>
-<meta name="description" content="Join the list for my free masterclass on Saturday, 5 December. Part of the Get Your Sparkle Back challenge.">
-<meta property="og:title" content="Free masterclass · Saturday, 5 December">
-<meta property="og:description" content="Get Your Sparkle Back. Join the list and the masterclass lands in your inbox on Saturday. By Gina.">
+<meta name="description" content="Join the list for my free masterclass on Saturday, 5 December, and get your Sparkle Kit right away. Part of the Get Your Sparkle Back challenge.">
+<meta property="og:title" content="Free masterclass · Get Your Sparkle Back">
+<meta property="og:description" content="Save your spot for Saturday and get your Sparkle Kit right away: my workbook and 3 meditations. By Gina.">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,96 +14,192 @@
 <style>
   :root { --cream:#F6F1E9; --cream-deep:#EDE5D8; --olive:#5D6A4C; --olive-dark:#434C36; --khaki:#A9A283; --rose:#C9A3A0; --rose-soft:#EBD9D5; --ink:#2F2F29; --muted:#6F6C60; --line:#DCD3C3; }
   * { box-sizing:border-box; margin:0; padding:0; }
+  html { scroll-behavior:smooth; }
   body { background:var(--cream); color:var(--ink); font-family:"Jost",system-ui,sans-serif; font-weight:300; font-size:17px; line-height:1.6; -webkit-font-smoothing:antialiased; }
-  .wrap { display:flex; flex-direction:column; align-items:center; padding:28px 18px 24px; }
-  header.brand { font-size:12px; letter-spacing:.28em; text-transform:uppercase; color:var(--olive); margin-bottom:28px; text-align:center; }
-  main { width:100%; max-width:560px; }
-  .eyebrow { font-size:12px; letter-spacing:.24em; text-transform:uppercase; color:var(--rose); font-weight:500; text-align:center; margin-bottom:12px; }
-  h1 { font-family:"Cormorant Garamond",Georgia,serif; font-weight:300; font-size:46px; line-height:1.08; text-align:center; color:var(--olive-dark); margin-bottom:16px; }
+
+  /* Top bar */
+  .top { position:sticky; top:0; z-index:10; display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 18px; background:rgba(246,241,233,.92); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); border-bottom:1px solid transparent; transition:border-color .2s; }
+  .top.scrolled { border-bottom-color:var(--line); }
+  .top .brand { font-size:11px; letter-spacing:.24em; text-transform:uppercase; color:var(--olive); }
+  .top .pill { flex:none; font-size:13px; font-weight:400; color:var(--cream); background:var(--olive); text-decoration:none; border-radius:999px; padding:9px 16px; white-space:nowrap; }
+
+  /* Hero */
+  .hero { position:relative; padding:26px 18px 34px; text-align:center; overflow:hidden; }
+  .hero::before { content:""; position:absolute; left:50%; top:-120px; width:620px; height:420px; transform:translateX(-50%); background:radial-gradient(closest-side, rgba(201,163,160,.38), rgba(201,163,160,0)); pointer-events:none; }
+  .hero > * { position:relative; }
+  .badge { display:inline-flex; align-items:center; gap:8px; flex-wrap:wrap; justify-content:center; border:1px solid var(--line); background:rgba(255,255,255,.55); border-radius:999px; padding:5px 6px 5px 14px; font-size:13px; color:var(--olive-dark); margin-bottom:18px; }
+  .badge b { font-weight:500; background:var(--rose-soft); color:var(--olive-dark); border-radius:999px; padding:3px 11px; }
+  h1 { font-family:"Cormorant Garamond",Georgia,serif; font-weight:300; font-size:54px; line-height:1.02; color:var(--olive-dark); margin-bottom:14px; }
   h1 em { font-style:italic; color:var(--olive); }
-  .lead { text-align:center; color:var(--muted); font-size:18px; margin:0 auto 26px; max-width:470px; }
-  .date { display:block; width:max-content; max-width:100%; margin:0 auto 30px; background:var(--rose-soft); color:var(--olive-dark); border-radius:999px; padding:8px 18px; font-size:14px; letter-spacing:.06em; text-align:center; }
-  h2 { font-family:"Cormorant Garamond",serif; font-weight:400; font-size:28px; text-align:center; margin:34px 0 14px; }
+  .lead { color:var(--muted); font-size:18px; line-height:1.5; max-width:460px; margin:0 auto 22px; }
+
+  /* Signup card */
+  .signup { max-width:440px; margin:0 auto; background:#fff; border:1px solid var(--line); border-radius:24px; padding:20px 18px 16px; box-shadow:0 18px 50px -24px rgba(93,106,76,.35); text-align:left; }
+  .signup .kit { display:flex; gap:10px; align-items:flex-start; font-size:14px; line-height:1.45; color:var(--olive-dark); background:var(--cream); border-radius:14px; padding:10px 12px; margin-top:12px; }
+  .signup .kit span { flex:none; }
+  .signup .kit span:last-child { flex:1; min-width:0; }
+  .signup .legal { font-size:11.5px; color:var(--muted); margin-top:12px; line-height:1.5; text-align:center; }
+  .signup .legal a { color:var(--muted); }
+  .fd-slot { min-height:180px; }
+
+  /* Flodesk form, restyled to match the page */
+  #fdSlot [data-ff-el="root"],
+  #fdSlot [data-ff-el="root"] .ff-6b0d4a33a7d6cac40d1de42c__form,
+  #fdSlot [data-ff-el="root"] .ff-6b0d4a33a7d6cac40d1de42c__fields,
+  #fdSlot [data-ff-el="root"] .ff-6b0d4a33a7d6cac40d1de42c__footer,
+  #fdSlot [data-ff-el="root"] .ff-6b0d4a33a7d6cac40d1de42c__container,
+  #fdSlot [data-ff-el="root"] .ff-6b0d4a33a7d6cac40d1de42c__wrapper { background:transparent !important; padding:0 !important; margin:0 !important; max-width:none !important; width:100% !important; border:0 !important; box-shadow:none !important; }
+  #fdSlot [data-ff-el="root"] .ff-6b0d4a33a7d6cac40d1de42c__title,
+  #fdSlot [data-ff-el="root"] .ff-6b0d4a33a7d6cac40d1de42c__subtitle { display:none !important; }
+  #fdSlot [data-ff-el="root"] .ff-6b0d4a33a7d6cac40d1de42c__content { margin:0 !important; padding:0 !important; }
+  #fdSlot [data-ff-el="root"] .ff-6b0d4a33a7d6cac40d1de42c__fields { margin:0 0 10px !important; }
+  #fdSlot [data-ff-el="root"] .ff-6b0d4a33a7d6cac40d1de42c__field { margin:0 0 10px !important; }
+  #fdSlot [data-ff-el="root"] .ff-6b0d4a33a7d6cac40d1de42c__control { height:52px !important; padding:0 20px !important; border:1px solid var(--line) !important; border-radius:999px !important; background:var(--cream) !important; color:var(--ink) !important; font-family:"Jost",system-ui,sans-serif !important; font-size:16px !important; font-weight:300 !important; letter-spacing:0 !important; text-transform:none !important; }
+  #fdSlot [data-ff-el="root"] .ff-6b0d4a33a7d6cac40d1de42c__control:focus { border-color:var(--olive) !important; outline:none !important; box-shadow:0 0 0 3px rgba(93,106,76,.15) !important; }
+  #fdSlot [data-ff-el="root"] .ff-6b0d4a33a7d6cac40d1de42c__label { font-family:"Jost",system-ui,sans-serif !important; font-size:16px !important; font-weight:300 !important; letter-spacing:0 !important; text-transform:none !important; color:var(--muted) !important; padding-left:20px !important; }
+  #fdSlot [data-ff-el="root"] .ff-6b0d4a33a7d6cac40d1de42c__footer { margin:0 !important; padding:0 !important; }
+  #fdSlot [data-ff-el="root"] .ff-6b0d4a33a7d6cac40d1de42c__button { width:100% !important; height:54px !important; border:0 !important; border-radius:999px !important; background:var(--olive) !important; color:var(--cream) !important; font-family:"Jost",system-ui,sans-serif !important; font-size:15px !important; font-weight:400 !important; letter-spacing:.12em !important; text-transform:uppercase !important; cursor:pointer; }
+  #fdSlot [data-ff-el="root"] .ff-6b0d4a33a7d6cac40d1de42c__button:hover { background:var(--olive-dark) !important; }
+  #fdSlot [data-ff-el="root"] .ff-6b0d4a33a7d6cac40d1de42c__button * { font-family:inherit !important; font-size:inherit !important; letter-spacing:inherit !important; color:inherit !important; }
+  #fdSlot [data-ff-el="root"] .ff-6b0d4a33a7d6cac40d1de42c__success-message,
+  #fdSlot [data-ff-el="root"] .ff-6b0d4a33a7d6cac40d1de42c__success-message * { font-family:"Jost",system-ui,sans-serif !important; font-size:16px !important; color:var(--olive-dark) !important; letter-spacing:0 !important; text-transform:none !important; text-align:center !important; line-height:1.5 !important; }
+
+  /* Fallback test form */
+  .fallback input { width:100%; height:52px; padding:0 20px; margin-bottom:10px; border:1px solid var(--line); border-radius:999px; background:var(--cream); font-family:inherit; font-size:16px; color:var(--ink); }
+  .btn { display:block; width:100%; padding:16px 18px; border:0; border-radius:999px; background:var(--olive); color:var(--cream); font-family:inherit; font-size:15px; font-weight:400; letter-spacing:.12em; text-transform:uppercase; text-decoration:none; text-align:center; cursor:pointer; }
+  .notice { margin-top:10px; font-size:14px; color:var(--olive); text-align:center; }
+
+  .trust { margin-top:16px; font-size:13px; color:var(--muted); }
+
+  /* Sections */
+  main { padding:0 18px; }
+  section { max-width:560px; margin:0 auto; padding-top:44px; }
+  .eyebrow { font-size:12px; letter-spacing:.24em; text-transform:uppercase; color:var(--rose); font-weight:500; text-align:center; margin-bottom:8px; }
+  h2 { font-family:"Cormorant Garamond",serif; font-weight:400; font-size:32px; line-height:1.15; text-align:center; color:var(--olive-dark); margin-bottom:18px; }
   .scenes p { background:#fff; border:1px solid var(--line); border-radius:16px; padding:14px 18px; margin-bottom:10px; font-size:16px; }
+  .gets { display:grid; gap:12px; }
+  .get { background:var(--cream-deep); border-radius:20px; padding:20px; }
+  .get .when { font-size:11px; letter-spacing:.2em; text-transform:uppercase; color:var(--rose); font-weight:500; margin-bottom:2px; }
+  .get h3 { font-family:"Cormorant Garamond",serif; font-weight:400; font-size:25px; color:var(--olive-dark); margin-bottom:6px; }
+  .get ul { list-style:none; font-size:15px; color:var(--ink); }
+  .get li { padding-left:20px; position:relative; margin-bottom:4px; }
+  .get li::before { content:"✦"; position:absolute; left:0; top:0; color:var(--olive); font-size:12px; }
   ol.steps { list-style:none; }
   ol.steps li { display:flex; gap:14px; padding:14px 0; border-bottom:1px solid var(--line); font-size:16px; }
   ol.steps li span { flex:none; width:30px; height:30px; border-radius:50%; background:var(--rose-soft); color:var(--olive-dark); display:flex; align-items:center; justify-content:center; font-size:14px; font-weight:500; }
-  ol.days { list-style:none; counter-reset:d; }
-  ol.days li { counter-increment:d; display:flex; gap:14px; padding:12px 0; border-bottom:1px solid var(--line); font-size:16px; }
-  ol.days li::before { content:"Day " counter(d); flex:none; width:58px; font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:var(--rose); font-weight:500; padding-top:3px; }
-  ol.days li.mc::before { content:"Sat"; }
-  ol.days li.mc { color:var(--olive-dark); font-weight:400; }
-  .optin { background:var(--cream-deep); border-radius:22px; padding:28px 22px; text-align:center; margin-top:34px; }
-  .optin h3 { font-family:"Cormorant Garamond",serif; font-weight:400; font-size:28px; margin-bottom:8px; }
-  .optin .sub { color:var(--muted); font-size:15px; margin-bottom:16px; }
-  .optin .vip { font-size:17px; line-height:1.5; color:var(--olive); margin-bottom:20px; overflow-wrap:anywhere; }
-  .optin .vip strong { font-weight:500; }
-  .fd-slot { min-height:40px; }
-  .fallback input { width:100%; padding:14px 18px; margin-bottom:10px; border:1px solid var(--line); border-radius:999px; background:#fff; font-family:inherit; font-size:16px; color:var(--ink); }
-  .btn { width:100%; padding:15px 18px; border:0; border-radius:999px; background:var(--olive); color:var(--cream); font-family:inherit; font-size:15px; letter-spacing:.12em; text-transform:uppercase; cursor:pointer; }
-  .notice { margin-top:14px; font-size:14px; color:var(--olive); }
-  .legal { font-size:12px; color:var(--muted); margin-top:16px; line-height:1.5; }
-  .legal a, footer a { color:var(--muted); }
-  .gina { text-align:center; margin-top:36px; }
+  .gina { text-align:center; }
   .gina p { color:var(--muted); font-size:16px; margin-bottom:10px; }
   .gina .sign { font-family:"Cormorant Garamond",serif; font-style:italic; font-size:24px; color:var(--olive); }
-  footer { margin-top:40px; font-size:12px; color:var(--muted); text-align:center; letter-spacing:.04em; }
+  .again { max-width:440px; margin:26px auto 0; }
+  .again p { text-align:center; font-size:13px; color:var(--muted); margin-top:10px; }
+  footer { margin:44px 0 28px; font-size:12px; color:var(--muted); text-align:center; letter-spacing:.04em; }
+  footer a { color:var(--muted); }
   footer .sep { margin:0 8px; opacity:.5; }
-  @media (max-width:420px) { h1 { font-size:38px; } }
+
+  @media (min-width:760px) {
+    .top { padding:14px 32px; }
+    .hero { padding:56px 24px 40px; }
+    h1 { font-size:76px; }
+    .lead { font-size:19px; max-width:520px; }
+    .gets { grid-template-columns:1fr 1fr; }
+  }
+  @media (max-width:380px) { h1 { font-size:46px; } .top .brand { letter-spacing:.16em; } }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header class="brand">Transformation with Gina</header>
-  <main>
-    <p class="eyebrow">Free masterclass</p>
-    <h1>Get Your<br><em>Sparkle</em> Back</h1>
-    <p class="lead">My free masterclass for the woman who is done waiting for his text and ready to come back to herself.</p>
-    <span class="date">✨ Saturday, 5 December · straight to your inbox</span>
 
+<header class="top" id="top">
+  <span class="brand">Transformation with Gina</span>
+  <a class="pill" href="#join">Save my spot</a>
+</header>
+
+<div class="hero">
+  <span class="badge">Free masterclass <b>Saturday, 5 December</b></span>
+  <h1>Get Your<br><em>Sparkle</em> Back</h1>
+  <p class="lead">For the woman who is done waiting for his text and ready to come back to herself.</p>
+
+  <div class="signup" id="join">
+    <div class="fd-slot" id="fdSlot"></div>
+    <p class="kit"><span>✨</span><span>Plus your <strong>Sparkle Kit</strong> right away: my workbook with a 7 day journal and 3 meditations for this week.</span></p>
+    <p class="legal">Free. You'll receive the Sparkle Kit, the masterclass and my weekly letter. Unsubscribe anytime. <a href="/privacy.html">Privacy</a></p>
+  </div>
+  <p class="trust">Can't find my email? Check spam or promotions, love 🤍</p>
+</div>
+
+<main>
+  <section>
+    <p class="eyebrow">Is this you?</p>
     <h2>This is for you if</h2>
     <div class="scenes">
       <p>you check if he was online before your feet touch the floor.</p>
       <p>you're still talking to him in your head. In the shower. At a red light.</p>
       <p>someone asked what you love, and every answer was something you did with him.</p>
     </div>
+  </section>
 
+  <section>
+    <p class="eyebrow">What you get</p>
+    <h2>Two gifts, both free</h2>
+    <div class="gets">
+      <div class="get">
+        <p class="when">Right away</p>
+        <h3>Your Sparkle Kit</h3>
+        <ul>
+          <li>My workbook Why You Keep Going Back</li>
+          <li>A 7 day journal, ten minutes a day</li>
+          <li>3 meditations: Calming the Storm, Release Him, Chosen by Me</li>
+        </ul>
+      </div>
+      <div class="get">
+        <p class="when">Saturday, 5 December</p>
+        <h3>The HER Beginning</h3>
+        <ul>
+          <li>Why you keep going back</li>
+          <li>What's really behind the pain</li>
+          <li>How to stop abandoning yourself</li>
+          <li>Your first steps back to you</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <p class="eyebrow">Simple</p>
     <h2>How it works</h2>
     <ol class="steps">
-      <li><span>1</span>Put your name and email in below. Within minutes, your Sparkle Kit lands in your inbox: my workbook with the 7 day journal and my 3 meditations for this week.</li>
-      <li><span>2</span>Until Saturday, join my free 7 day challenge on Instagram. One small step a day in my posts and stories.</li>
-      <li><span>3</span>On Saturday, 5 December, the masterclass lands in your inbox. Watch it whenever you want, with a cup of tea.</li>
+      <li><span>1</span>Put your name and email in above. Your Sparkle Kit lands in your inbox within minutes.</li>
+      <li><span>2</span>Join my free challenge on Instagram. One small step a day in my posts and stories.</li>
+      <li><span>3</span>On Saturday, the masterclass lands in your inbox. Watch it whenever you want, with a cup of tea.</li>
     </ol>
+  </section>
 
-    <div class="optin" id="join">
-      <h3>Save your spot</h3>
-      <p class="sub">It's free. Your Sparkle Kit comes right away, the masterclass on Saturday. Can't find my email? Please check your spam and promotions folder, love.</p>
-      <p class="vip">Add <strong>hello@transformationwithgina.com</strong> to your contacts, so the masterclass doesn't get lost on Saturday 🤍</p>
-      <div class="fd-slot" id="fdSlot"></div>
-      <p class="legal">By signing up you'll receive the Sparkle Kit, the masterclass and my weekly letter. You can unsubscribe anytime. <a href="/privacy.html">Privacy policy</a></p>
+  <section class="gina">
+    <p>Hey girl, I'm Gina. Two years of "letting things flow" with someone who never decided. I walked away while I still loved him. This masterclass is everything I wish someone had told me back then.</p>
+    <p class="sign">Let's get your sparkle back 🤍</p>
+    <div class="again">
+      <a class="btn" href="#join">Save my spot ✨</a>
+      <p>Free · Sparkle Kit right away · Masterclass on Saturday</p>
     </div>
+  </section>
+</main>
 
-    <div class="gina">
-      <p>Hey girl, I'm Gina. Two years of "letting things flow" with someone who never decided. I walked away while I still loved him. This masterclass is everything I wish someone had told me back then.</p>
-      <p class="sign">Let's get your sparkle back 🤍</p>
-    </div>
-  </main>
-
-  <footer>
-    @transformationwithgina
-    <span class="sep">·</span><a href="/imprint.html">Imprint</a>
-    <span class="sep">·</span><a href="/privacy.html">Privacy</a>
-  </footer>
-</div>
+<footer>
+  @transformationwithgina
+  <span class="sep">·</span><a href="/imprint.html">Imprint</a>
+  <span class="sep">·</span><a href="/privacy.html">Privacy</a>
+</footer>
 
 <script>
 /* =========================================================
-   SETTINGS: paste the Flodesk form ID of the
-   "Sparkle Challenge" form between the quotes
+   SETTINGS: Flodesk form ID of the "Sparkle Challenge" form
    ========================================================= */
 const FLODESK_FORM_ID = "6b0d4a33a7d6cac40d1de42c";
+const BUTTON_TEXT = "Save my spot ✨";
 
 (function () {
+  const top = document.getElementById("top");
+  addEventListener("scroll", () => top.classList.toggle("scrolled", scrollY > 8), { passive:true });
+
   const slot = document.getElementById("fdSlot");
   if (FLODESK_FORM_ID) {
     (function(w, d, t, h, s, n) {
@@ -121,13 +217,20 @@ const FLODESK_FORM_ID = "6b0d4a33a7d6cac40d1de42c";
     el.id = "fd-form-" + FLODESK_FORM_ID;
     slot.appendChild(el);
     window.fd("form", { formId: FLODESK_FORM_ID, containerEl: "#fd-form-" + FLODESK_FORM_ID });
+
+    /* Set the button text, whatever it says in Flodesk */
+    const setText = () => {
+      const b = slot.querySelector('[class*="__button"] [data-draw-element="editable"]') || slot.querySelector('[class*="__button"]');
+      if (b && b.textContent.trim() !== BUTTON_TEXT) b.textContent = BUTTON_TEXT;
+    };
+    new MutationObserver(setText).observe(slot, { childList:true, subtree:true });
   } else {
     slot.innerHTML = `
       <form class="fallback" onsubmit="event.preventDefault(); this.querySelector('.notice').hidden=false;">
-        <input type="text" placeholder="Your first name" required>
-        <input type="email" placeholder="Your email" required>
+        <input type="text" placeholder="First name" required>
+        <input type="email" placeholder="Email" required>
         <button class="btn" type="submit">Save my spot ✨</button>
-        <p class="notice" hidden>Test mode: Flodesk is not connected yet, so nothing was sent.</p>
+        <p class="notice" hidden>Test mode: Flodesk is not connected, so nothing was sent.</p>
       </form>`;
   }
 })();
