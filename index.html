@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Free Masterclass · Get Your Sparkle Back | Transformation with Gina</title>
-<meta name="description" content="Join the list for my free masterclass on Saturday, 5 December, and get your Sparkle Kit right away. Part of the Get Your Sparkle Back challenge.">
-<meta property="og:title" content="Free masterclass · Get Your Sparkle Back">
-<meta property="og:description" content="Save your spot for Saturday and get your Sparkle Kit right away: my workbook and 3 meditations. By Gina.">
+<title>Free Masterclass · Bring Back Your Sparkle | Transformation with Gina</title>
+<meta name="description" content="Watch my free masterclass Bring Back Your Sparkle right now and get your Sparkle Kit with my workbook and 3 meditations.">
+<meta property="og:title" content="Free masterclass · Bring Back Your Sparkle">
+<meta property="og:description" content="Watch it now and get your Sparkle Kit too: my workbook and 3 meditations. By Gina.">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -110,17 +110,17 @@
 
 <header class="top" id="top">
   <span class="brand">Transformation with Gina</span>
-  <a class="pill" href="#join">Save my spot</a>
+  <a class="pill" href="#join">Watch now</a>
 </header>
 
 <div class="hero">
-  <span class="badge">Free masterclass <b>Saturday, 5 December</b></span>
-  <h1>Get Your<br><em>Sparkle</em> Back</h1>
+  <span class="badge">Free masterclass <b>Watch it now</b></span>
+  <h1>Bring Back<br>Your <em>Sparkle</em></h1>
   <p class="lead">For the woman who is done waiting for his text and ready to come back to herself.</p>
 
   <div class="signup" id="join">
     <div class="fd-slot" id="fdSlot"></div>
-    <p class="kit"><span>✨</span><span>Plus your <strong>Sparkle Kit</strong> right away: my workbook with a 7 day journal and 3 meditations for this week.</span></p>
+    <p class="kit"><span>✨</span><span>Plus your <strong>Sparkle Kit</strong>: my workbook with a 7 day journal and 3 meditations for this week.</span></p>
     <p class="legal">Free. You'll receive the Sparkle Kit, the masterclass and my weekly letter. Unsubscribe anytime. <a href="/privacy.html">Privacy</a></p>
   </div>
   <p class="trust">Can't find my email? Check spam or promotions, love 🤍</p>
@@ -133,7 +133,7 @@
     <div class="scenes">
       <p>you check if he was online before your feet touch the floor.</p>
       <p>you're still talking to him in your head. In the shower. At a red light.</p>
-      <p>someone asked what you love, and every answer was something you did with him.</p>
+      <p>someone asked what you love and every answer was something you did with him.</p>
     </div>
   </section>
 
@@ -143,21 +143,21 @@
     <div class="gets">
       <div class="get">
         <p class="when">Right away</p>
-        <h3>Your Sparkle Kit</h3>
-        <ul>
-          <li>My workbook Why You Keep Going Back</li>
-          <li>A 7 day journal, ten minutes a day</li>
-          <li>3 meditations: Calming the Storm, Release Him, Chosen by Me</li>
-        </ul>
-      </div>
-      <div class="get">
-        <p class="when">Saturday, 5 December</p>
-        <h3>The HER Beginning</h3>
+        <h3>Bring Back Your Sparkle</h3>
         <ul>
           <li>Why you keep going back</li>
           <li>What's really behind the pain</li>
           <li>How to stop abandoning yourself</li>
           <li>Your first steps back to you</li>
+        </ul>
+      </div>
+      <div class="get">
+        <p class="when">A few minutes later</p>
+        <h3>Your Sparkle Kit</h3>
+        <ul>
+          <li>My workbook Why You Keep Going Back</li>
+          <li>A 7 day journal, ten minutes a day</li>
+          <li>3 meditations: Calming the Storm, Release Him, Chosen by Me</li>
         </ul>
       </div>
     </div>
@@ -167,9 +167,9 @@
     <p class="eyebrow">Simple</p>
     <h2>How it works</h2>
     <ol class="steps">
-      <li><span>1</span>Put your name and email in above. Your Sparkle Kit lands in your inbox within minutes.</li>
-      <li><span>2</span>Join my free challenge on Instagram. One small step a day in my posts and stories.</li>
-      <li><span>3</span>On Saturday, the masterclass lands in your inbox. Watch it whenever you want, with a cup of tea.</li>
+      <li><span>1</span>Put your name and email in above. The masterclass lands in your inbox right away.</li>
+      <li><span>2</span>Watch it whenever it feels right, with a cup of tea and an open heart.</li>
+      <li><span>3</span>A few minutes later, your Sparkle Kit follows. One journal page and one meditation a day.</li>
     </ol>
   </section>
 
@@ -177,8 +177,8 @@
     <p>Hey girl, I'm Gina. Two years of "letting things flow" with someone who never decided. I walked away while I still loved him. This masterclass is everything I wish someone had told me back then.</p>
     <p class="sign">Let's get your sparkle back 🤍</p>
     <div class="again">
-      <a class="btn" href="#join">Save my spot ✨</a>
-      <p>Free · Sparkle Kit right away · Masterclass on Saturday</p>
+      <a class="btn" href="#join">Watch the masterclass ✨</a>
+      <p>Free · Watch it now · Sparkle Kit included</p>
     </div>
   </section>
 </main>
@@ -194,7 +194,7 @@
    SETTINGS: Flodesk form ID of the "Sparkle Challenge" form
    ========================================================= */
 const FLODESK_FORM_ID = "6b0d4a33a7d6cac40d1de42c";
-const BUTTON_TEXT = "Save my spot ✨";
+const BUTTON_TEXT = "Send it to me ✨";
 
 (function () {
   const top = document.getElementById("top");
@@ -229,7 +229,7 @@ const BUTTON_TEXT = "Save my spot ✨";
       <form class="fallback" onsubmit="event.preventDefault(); this.querySelector('.notice').hidden=false;">
         <input type="text" placeholder="First name" required>
         <input type="email" placeholder="Email" required>
-        <button class="btn" type="submit">Save my spot ✨</button>
+        <button class="btn" type="submit">Send it to me ✨</button>
         <p class="notice" hidden>Test mode: Flodesk is not connected, so nothing was sent.</p>
       </form>`;
   }
