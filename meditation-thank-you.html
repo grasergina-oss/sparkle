@@ -52,6 +52,28 @@
   ul.steps li:first-child { border-top:0; }
   ul.steps li::before { content:"✦"; position:absolute; left:2px; top:10px; color:var(--moon); font-size:13px; }
   ul.steps li strong { color:var(--text); font-weight:400; }
+  .card.letters { text-align:center; border-color:rgba(185,163,227,.3); background:linear-gradient(180deg, rgba(185,163,227,.08), rgba(255,255,255,.03)); }
+  .small { font-size:13px !important; color:var(--muted); opacity:.75; margin:12px 0 0 !important; }
+  /* Flodesk form, restyled to match the dark page */
+  #fdSlot [data-ff-el="root"],
+  #fdSlot [data-ff-el="root"] [class*="__form"],
+  #fdSlot [data-ff-el="root"] [class*="__fields"],
+  #fdSlot [data-ff-el="root"] [class*="__footer"],
+  #fdSlot [data-ff-el="root"] [class*="__container"],
+  #fdSlot [data-ff-el="root"] [class*="__wrapper"] { background:transparent !important; padding:0 !important; margin:0 !important; max-width:none !important; width:100% !important; border:0 !important; box-shadow:none !important; }
+  #fdSlot [data-ff-el="root"] [class*="__title"],
+  #fdSlot [data-ff-el="root"] [class*="__subtitle"],
+  #fdSlot [data-ff-el="root"] [class*="__image"] { display:none !important; }
+  #fdSlot [data-ff-el="root"] [class*="__content"] { margin:0 !important; padding:0 !important; }
+  #fdSlot [data-ff-el="root"] [class*="__fields"] { margin:0 0 10px !important; }
+  #fdSlot [data-ff-el="root"] [class*="__field"] { margin:0 0 10px !important; }
+  #fdSlot [data-ff-el="root"] [class*="__control"] { height:52px !important; padding:0 20px !important; border:1px solid var(--line) !important; border-radius:999px !important; background:rgba(255,255,255,.06) !important; color:var(--text) !important; font-family:"Jost",system-ui,sans-serif !important; font-size:16px !important; font-weight:300 !important; letter-spacing:0 !important; text-transform:none !important; }
+  #fdSlot [data-ff-el="root"] [class*="__control"]:focus { border-color:var(--moon) !important; outline:none !important; box-shadow:0 0 0 3px rgba(232,199,122,.15) !important; }
+  #fdSlot [data-ff-el="root"] [class*="__label"] { font-family:"Jost",system-ui,sans-serif !important; font-size:16px !important; font-weight:300 !important; letter-spacing:0 !important; text-transform:none !important; color:var(--muted) !important; padding-left:20px !important; }
+  #fdSlot [data-ff-el="root"] [class*="__button"] { width:100% !important; height:54px !important; border:0 !important; border-radius:999px !important; background:var(--moon) !important; color:var(--night) !important; font-family:"Jost",system-ui,sans-serif !important; font-size:15px !important; font-weight:500 !important; letter-spacing:.12em !important; text-transform:uppercase !important; cursor:pointer; box-shadow:none !important; }
+  #fdSlot [data-ff-el="root"] [class*="__button"] * { font-family:inherit !important; font-size:inherit !important; letter-spacing:inherit !important; color:inherit !important; font-weight:inherit !important; }
+  #fdSlot [data-ff-el="root"] [class*="__success-message"],
+  #fdSlot [data-ff-el="root"] [class*="__success-message"] * { font-family:"Jost",system-ui,sans-serif !important; font-size:16px !important; color:var(--moon-soft) !important; letter-spacing:0 !important; text-transform:none !important; text-align:center !important; line-height:1.5 !important; }
   .gina { text-align:center; margin-top:34px; }
   .gina p { color:var(--muted); font-size:16px; margin-bottom:10px; }
   .gina .sign { font-family:"Cormorant Garamond",serif; font-style:italic; font-size:26px; color:var(--moon); }
@@ -99,6 +121,14 @@
       </ul>
     </div>
 
+    <div class="card letters">
+      <p class="tag">Your evening letters</p>
+      <h2>Stay close to her</h2>
+      <p>Want a little letter from me now and then? Honest stories, small steps for the hard nights and the next things I make for you.</p>
+      <div id="fdSlot"></div>
+      <p class="small">No spam, ever. You can unsubscribe anytime.</p>
+    </div>
+
     <div class="gina">
       <p>This is for every night you thought she was gone. She's still there. She's always been there.</p>
       <p class="sign">With love, Gina</p>
@@ -111,5 +141,33 @@
     <span class="sep">·</span><a href="/privacy.html">Privacy</a>
   </footer>
 </div>
+<script>
+/* Flodesk form "HER Meditation Buyers" (segments: HER Letters, HER Meditation Buyers) */
+const FLODESK_FORM_ID = "6b19357e12109c2ade0e07e4";
+const BUTTON_TEXT = "Yes, send me your letters";
+(function () {
+  (function(w, d, t, h, s, n) {
+    w.FlodeskObject = n;
+    var fn = function() { (w[n].q = w[n].q || []).push(arguments); };
+    w[n] = w[n] || fn;
+    var f = d.getElementsByTagName(t)[0];
+    var v = "?v=" + Math.floor(new Date().getTime() / (120 * 1000)) * 60;
+    var sm = d.createElement(t); sm.async = true; sm.type = "module"; sm.src = h + s + ".mjs" + v;
+    f.parentNode.insertBefore(sm, f);
+    var sn = d.createElement(t); sn.async = true; sn.noModule = true; sn.src = h + s + ".js" + v;
+    f.parentNode.insertBefore(sn, f);
+  })(window, document, "script", "https://assets.flodesk.com", "/universal", "fd");
+  const slot = document.getElementById("fdSlot");
+  const el = document.createElement("div");
+  el.id = "fd-form-" + FLODESK_FORM_ID;
+  slot.appendChild(el);
+  window.fd("form", { formId: FLODESK_FORM_ID, containerEl: "#fd-form-" + FLODESK_FORM_ID });
+  const setText = () => {
+    const b = slot.querySelector('[class*="__button"] [data-draw-element="editable"]') || slot.querySelector('[class*="__button"]');
+    if (b && b.textContent.trim() !== BUTTON_TEXT) b.textContent = BUTTON_TEXT;
+  };
+  new MutationObserver(setText).observe(slot, { childList:true, subtree:true });
+})();
+</script>
 </body>
 </html>
